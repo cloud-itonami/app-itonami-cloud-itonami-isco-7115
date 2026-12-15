@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-711-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7115",
+  "ontologySha256": "9e3334f6862966475f235b2ce75a946c45180c43cd8503b8530a249d4198226a",
+  "ontologyMetadataSha256": "7473f2f48cf3abf950dbbcdb7062879819d5ebd06bf9ac87e4c94afeb76097fd",
+  "sdkTreeSha256": "1449bda1a19eadc6be636d88cf8d04d342ea5891c789cc807c3ce81e367f1bf9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "77bd95ef119a792d68b1f9ef9a146b22982a9122b6411173c980e359ca175c61"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7712736aff7c134aebf45674fdf937a5b507fb5a5ecc3965b3b26878f19fd836"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "de448bb5225213c81bfa33271de8582291e77020a2a952e26a3f04b5d9e8d792"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHeightWork.ts",
+      "sha256": "9a2716fd393a02d83289b9c46b03de21d64d54e5509e3be08596c5e6cfe4e32c"
+    },
+    {
+      "path": "sdk/ontology/actions/approvePoweredSawOperation.ts",
+      "sha256": "2ed535e60af36a5471c6f846d07605357c1685ba6f0cea9d4dfc361c686d268f"
+    },
+    {
+      "path": "sdk/ontology/actions/rejectCuttingOperation.ts",
+      "sha256": "47661399465166f17ada507a1c9fbcf1d4746bf83a7e7b38d3182e4b15327c06"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveSafetyIncident.ts",
+      "sha256": "68c0cadd5c5b2aa9d88229d9c05a2e1f03206313a2d41969339beb3462440eef"
+    },
+    {
+      "path": "sdk/ontology/actions/restockMaterialItem.ts",
+      "sha256": "22d87934e7c25adcd7b9a1cf598f3497fabfc48fb3d958e16e5f8587957833e5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "14d15bbd6266c764e51ee808307f029eea0dfbfc07524a6fe5655d0316248b1a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "7bd5f0e4eb87836bc1152a56122c7e4025e9db4a468d713a01f575c2aab787fa"
+    },
+    {
+      "path": "sdk/ontology/objects/CarpentryAdvisor.ts",
+      "sha256": "a98dad41766f72282985f7b28f1b9d71feb45367a03c4708b20cd3d98f27baca"
+    },
+    {
+      "path": "sdk/ontology/objects/CarpentryGovernor.ts",
+      "sha256": "a794e442ff35d03b65c5c30f27a20f00f935f4f92dd6ff998db58b1ebc7d6d48"
+    },
+    {
+      "path": "sdk/ontology/objects/CarpentryJob.ts",
+      "sha256": "cf8555689cce2ef3d557f882bf2c1209869a8220fdb5778c8c227f27eac7c959"
+    },
+    {
+      "path": "sdk/ontology/objects/CuttingOperation.ts",
+      "sha256": "73788f40cfc78b7321ec1411c15baeb0aa16ee1c2d1a426f954648cc6a8b830f"
+    },
+    {
+      "path": "sdk/ontology/objects/MaterialStockItem.ts",
+      "sha256": "a488a3cc27b252f4e8d966700c68c1310d0a1e195fcc67b66178abaab545fc62"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyIncident.ts",
+      "sha256": "15de5b93aea9a69ca134d95c309050ee6d0a2ae8d4246fb2ed3106a7756eeb08"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
