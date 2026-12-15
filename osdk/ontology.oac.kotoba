@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7115
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.carpentryisco7115.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7115")
+  (:iri-base "https://itonami.cloud/ns/carpentry-isco-7115#")
+
+  (class :carpentry-isco-7115/CarpentryJob
+    (:extends [:kotoba/Resource])
+    (:implements [:carpentry-isco-7115/DomainGovernedArtifact])
+    (:primary-key :carpentry-isco-7115/jobId)
+    (:required [:carpentry-isco-7115/jobId :carpentry-isco-7115/title :carpentry-isco-7115/scopeDescription :carpentry-isco-7115/status :carpentry-isco-7115/estimatedHours])
+    (:invariant "The proposed material must be a registered key in the job's material-stock map; no fabricated material may be proposed.")
+    (:meaning "governance-gate"))
+
+  (class :carpentry-isco-7115/MaterialStockItem
+    (:extends [:kotoba/Resource])
+    (:implements [:carpentry-isco-7115/DomainGovernedArtifact])
+    (:primary-key :carpentry-isco-7115/materialId)
+    (:required [:carpentry-isco-7115/materialId :carpentry-isco-7115/materialName :carpentry-isco-7115/unitOfMeasure :carpentry-isco-7115/onHandQuantity :carpentry-isco-7115/unitCost :carpentry-isco-7115/lastRestockedAt :carpentry-isco-7115/jobId])
+    (:invariant "The proposed quantity must not exceed the registered on-hand stock for that material.")
+    (:meaning "governance-gate"))
+
+  (class :carpentry-isco-7115/CuttingOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:carpentry-isco-7115/DomainGovernedArtifact])
+    (:primary-key :carpentry-isco-7115/operationId)
+    (:required [:carpentry-isco-7115/operationId :carpentry-isco-7115/toolType :carpentry-isco-7115/proposedMaterialId :carpentry-isco-7115/proposedQuantity :carpentry-isco-7115/requiresHeightWork :carpentry-isco-7115/approvalStatus :carpentry-isco-7115/jobId :carpentry-isco-7115/advisorId :carpentry-isco-7115/governorId])
+    (:invariant "Powered-saw operations and height-work approvals always escalate to human sign-off regardless of confidence score.")
+    (:meaning "workflow-interrupt"))
+
+  (class :carpentry-isco-7115/CarpentryAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:carpentry-isco-7115/DomainGovernedArtifact])
+    (:primary-key :carpentry-isco-7115/advisorId)
+    (:required [:carpentry-isco-7115/advisorId :carpentry-isco-7115/modelVersion :carpentry-isco-7115/lastRunAt :carpentry-isco-7115/confidenceScore :carpentry-isco-7115/recommendationCount])
+    (:invariant "The langgraph StateGraph enforces the sequence intake → advise → govern → decide → commit/hold with a human-approval interrupt point.")
+    (:meaning "orchestrator"))
+
+  (class :carpentry-isco-7115/CarpentryGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:carpentry-isco-7115/DomainGovernedArtifact])
+    (:primary-key :carpentry-isco-7115/governorId)
+    (:required [:carpentry-isco-7115/governorId :carpentry-isco-7115/invariantChecksPassed :carpentry-isco-7115/invariantChecksFailed :carpentry-isco-7115/lastDecisionAt :carpentry-isco-7115/humanApprovalRequired])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The langgraph governor node that gates cutting operations against material-basis and stock-ceiling invariants."))
+
+  (class :carpentry-isco-7115/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:carpentry-isco-7115/DomainGovernedArtifact])
+    (:primary-key :carpentry-isco-7115/incidentId)
+    (:required [:carpentry-isco-7115/incidentId :carpentry-isco-7115/incidentType :carpentry-isco-7115/severity :carpentry-isco-7115/reportedAt :carpentry-isco-7115/resolved :carpentry-isco-7115/operationId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded safety event associated with a carpentry job or cutting operation."))
+
+  (relation :carpentry-isco-7115/jobMaterialAllocation
+    (:from :carpentry-isco-7115/CarpentryJob)
+    (:to :carpentry-isco-7115/MaterialStockItem)
+    (:foreign-key :carpentry-isco-7115/jobId))
+
+  (relation :carpentry-isco-7115/jobCuttingOperations
+    (:from :carpentry-isco-7115/CarpentryJob)
+    (:to :carpentry-isco-7115/CuttingOperation)
+    (:foreign-key :carpentry-isco-7115/jobId))
+
+  (relation :carpentry-isco-7115/advisorRecommendations
+    (:from :carpentry-isco-7115/CarpentryAdvisor)
+    (:to :carpentry-isco-7115/CuttingOperation)
+    (:foreign-key :carpentry-isco-7115/advisorId))
+
+  (relation :carpentry-isco-7115/governorDecisions
+    (:from :carpentry-isco-7115/CarpentryGovernor)
+    (:to :carpentry-isco-7115/CuttingOperation)
+    (:foreign-key :carpentry-isco-7115/governorId))
+
+  (relation :carpentry-isco-7115/operationSafetyEvents
+    (:from :carpentry-isco-7115/CuttingOperation)
+    (:to :carpentry-isco-7115/SafetyIncident)
+    (:foreign-key :carpentry-isco-7115/operationId))
+
+  (action :carpentry-isco-7115/approve-powered-saw-operation
+    (:target :carpentry-isco-7115/CuttingOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a powered-saw cutting operation; always escalates to human sign-off regardless of confidence."))
+
+  (action :carpentry-isco-7115/approve-height-work
+    (:target :carpentry-isco-7115/CuttingOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve a cutting operation requiring work at height; always escalates to human sign-off."))
+
+  (action :carpentry-isco-7115/reject-cutting-operation
+    (:target :carpentry-isco-7115/CuttingOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reject a proposed cutting operation, typically due to material-basis or stock-ceiling invariant violation."))
+
+  (action :carpentry-isco-7115/restock-material-item
+    (:target :carpentry-isco-7115/MaterialStockItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the on-hand quantity of a material stock item after a restock event."))
+
+  (action :carpentry-isco-7115/resolve-safety-incident
+    (:target :carpentry-isco-7115/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a safety incident as resolved after corrective action has been taken."))
+
+)
