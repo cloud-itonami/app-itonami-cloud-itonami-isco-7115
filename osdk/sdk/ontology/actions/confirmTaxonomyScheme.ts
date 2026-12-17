@@ -8,19 +8,25 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace approveHeightWork {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    advisorId: {
-      displayName: 'AdvisorId';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    approvalStatus: {
-      displayName: 'ApprovalStatus';
+    codebookDigest: {
+      displayName: 'CodebookDigest';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,44 +53,32 @@ export namespace approveHeightWork {
       nullable: false;
       type: 'string';
     };
-    governorId: {
-      displayName: 'GovernorId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    jobId: {
-      displayName: 'JobId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    operationId: {
-      displayName: 'OperationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposedMaterialId: {
-      displayName: 'ProposedMaterialId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposedQuantity: {
-      displayName: 'ProposedQuantity';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    requiresHeightWork: {
-      displayName: 'RequiresHeightWork';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    toolType: {
-      displayName: 'ToolType';
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -104,12 +98,14 @@ export namespace approveHeightWork {
   };
 
   /**
-   * Approve a cutting operation requiring work at height; always escalates to human sign-off.
+   * Confirm ISCO-7115 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly advisorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly approvalStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -119,19 +115,15 @@ export namespace approveHeightWork {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operationId: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedMaterialId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly proposedQuantity: ActionParam.PrimitiveType<'double'>;
-
-    readonly requiresHeightWork?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly toolType: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +133,70 @@ export namespace approveHeightWork {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approve a cutting operation requiring work at height; always escalates to human sign-off.
+     * Confirm ISCO-7115 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: approveHeightWork.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<approveHeightWork.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Approve a cutting operation requiring work at height; always escalates to human sign-off.
+ * Confirm ISCO-7115 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [advisorId]
- * @param {ActionParam.PrimitiveType<"string">} [approvalStatus]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorId]
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"string">} operationId
- * @param {ActionParam.PrimitiveType<"string">} proposedMaterialId
- * @param {ActionParam.PrimitiveType<"double">} proposedQuantity
- * @param {ActionParam.PrimitiveType<"boolean">} [requiresHeightWork]
- * @param {ActionParam.PrimitiveType<"string">} toolType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface approveHeightWork extends ActionDefinition<approveHeightWork.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'approveHeightWork';
-    description: 'Approve a cutting operation requiring work at height; always escalates to human sign-off.';
-    displayName: 'Approve Height Work';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-7115 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      CuttingOperation: {
+      Isco7115SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: approveHeightWork.ParamsDefinition;
-    rid: 'ri.action.approve-height-work';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'approve-height-work';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: approveHeightWork.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'approveHeightWork';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'approve-height-work';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const approveHeightWork: approveHeightWork = {
-  apiName: 'approveHeightWork',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'approve-height-work',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

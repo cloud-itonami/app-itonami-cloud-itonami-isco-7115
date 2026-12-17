@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CuttingOperation } from './CuttingOperation.js';
+import type { Isco7115ConceptNode } from './Isco7115ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CarpentryGovernor {
+export namespace Isco7115CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'humanApprovalRequired'
-    | 'invariantChecksFailed'
-    | 'invariantChecksPassed'
-    | 'lastDecisionAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedOperations: CuttingOperation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7115ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,33 +82,33 @@ export namespace CarpentryGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HumanApprovalRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanApprovalRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InvariantChecksFailed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly invariantChecksFailed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InvariantChecksPassed'
+     *   display name: 'TargetConceptCode'
      */
-    readonly invariantChecksPassed: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDecisionAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly lastDecisionAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace CarpentryGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CarpentryGovernor, CarpentryGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7115CrosswalkEdge, Isco7115CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CarpentryGovernor.Props = keyof CarpentryGovernor.Props,
-  > = $Osdk.Instance<CarpentryGovernor, OPTIONS, K>;
+    K extends keyof Isco7115CrosswalkEdge.Props = keyof Isco7115CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7115CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CarpentryGovernor.Props = keyof CarpentryGovernor.Props,
+    K extends keyof Isco7115CrosswalkEdge.Props = keyof Isco7115CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CarpentryGovernor extends $ObjectTypeDefinition {
+export interface Isco7115CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CarpentryGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isco7115CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CarpentryGovernor.ObjectSet;
-    props: CarpentryGovernor.Props;
-    linksType: CarpentryGovernor.Links;
-    strictProps: CarpentryGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'CarpentryGovernor';
-    description: 'The langgraph governor node that gates cutting operations against material-basis and stock-ceiling invariants.';
-    displayName: 'Carpentry Governor';
+    objectSet: Isco7115CrosswalkEdge.ObjectSet;
+    props: Isco7115CrosswalkEdge.Props;
+    linksType: Isco7115CrosswalkEdge.Links;
+    strictProps: Isco7115CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7115CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7115 concepts to external registries.';
+    displayName: 'ISCO-7115 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,42 @@ export interface CarpentryGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedOperations: $ObjectMetadata.Link<CuttingOperation, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7115ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +217,33 @@ export interface CarpentryGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HumanApprovalRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      humanApprovalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InvariantChecksFailed'
+       *   display name: 'RepositoryAnchorId'
        */
-      invariantChecksFailed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InvariantChecksPassed'
+       *   display name: 'TargetConceptCode'
        */
-      invariantChecksPassed: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDecisionAt'
+       *   display name: 'TargetSchemeCode'
        */
-      lastDecisionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface CarpentryGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CarpentryGovernor';
+    rid: 'ri.Isco7115CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CarpentryGovernor = {
+export const Isco7115CrosswalkEdge = {
   type: 'object',
-  apiName: 'CarpentryGovernor',
+  apiName: 'Isco7115CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CarpentryGovernor',
+    rid: 'ri.Isco7115CrosswalkEdge',
   },
-} satisfies CarpentryGovernor & { internalDoNotUseMetadata: { rid: string } } as CarpentryGovernor;
+} satisfies Isco7115CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7115CrosswalkEdge;
