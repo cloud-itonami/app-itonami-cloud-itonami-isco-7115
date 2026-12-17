@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CarpentryJob } from './CarpentryJob.js';
-import type { CarpentryAdvisor } from './CarpentryAdvisor.js';
-import type { CarpentryGovernor } from './CarpentryGovernor.js';
-import type { SafetyIncident } from './SafetyIncident.js';
+import type { Isco7115ConceptNode } from './Isco7115ConceptNode.js';
+import type { Isco7115Receipt } from './Isco7115Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CuttingOperation {
+export namespace Isco7115SchemeEntry {
   export type PropertyKeys =
-    | 'advisorId'
-    | 'approvalStatus'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'jobId'
-    | 'operationId'
-    | 'proposedMaterialId'
-    | 'proposedQuantity'
-    | 'requiresHeightWork'
-    | 'toolType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentJob: $SingleLinkAccessor<CarpentryJob>;
-    readonly relatedIncidents: SafetyIncident.ObjectSet;
-    readonly sourceAdvisor: $SingleLinkAccessor<CarpentryAdvisor>;
-    readonly sourceGovernor: $SingleLinkAccessor<CarpentryGovernor>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco7115ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco7115Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdvisorId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly advisorId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,45 +88,33 @@ export namespace CuttingOperation {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'RevisionLabel'
      */
-    readonly operationId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedMaterialId'
+     *   display name: 'SchemeCode'
      */
-    readonly proposedMaterialId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedQuantity'
+     *   display name: 'SchemeEntryId'
      */
-    readonly proposedQuantity: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RequiresHeightWork'
-     */
-    readonly requiresHeightWork: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ToolType'
-     */
-    readonly toolType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace CuttingOperation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CuttingOperation, CuttingOperation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7115SchemeEntry, Isco7115SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingOperation.Props = keyof CuttingOperation.Props,
-  > = $Osdk.Instance<CuttingOperation, OPTIONS, K>;
+    K extends keyof Isco7115SchemeEntry.Props = keyof Isco7115SchemeEntry.Props,
+  > = $Osdk.Instance<Isco7115SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CuttingOperation.Props = keyof CuttingOperation.Props,
+    K extends keyof Isco7115SchemeEntry.Props = keyof Isco7115SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CuttingOperation extends $ObjectTypeDefinition {
+export interface Isco7115SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CuttingOperation';
-  primaryKeyApiName: 'operationId';
+  apiName: 'Isco7115SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CuttingOperation.ObjectSet;
-    props: CuttingOperation.Props;
-    linksType: CuttingOperation.Links;
-    strictProps: CuttingOperation.StrictProps;
-    requiredProps: 'operationId';
-    apiName: 'CuttingOperation';
-    description: 'A proposed or approved cutting task linking a job to specific material and tooling.';
-    displayName: 'Cutting Operation';
+    objectSet: Isco7115SchemeEntry.ObjectSet;
+    props: Isco7115SchemeEntry.Props;
+    linksType: Isco7115SchemeEntry.Links;
+    strictProps: Isco7115SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco7115SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-7115).';
+    displayName: 'ISCO-7115 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,33 +166,39 @@ export interface CuttingOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentJob: $ObjectMetadata.Link<CarpentryJob, false>;
-      relatedIncidents: $ObjectMetadata.Link<SafetyIncident, true>;
-      sourceAdvisor: $ObjectMetadata.Link<CarpentryAdvisor, false>;
-      sourceGovernor: $ObjectMetadata.Link<CarpentryGovernor, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco7115ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco7115Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AdvisorId'
+       *   display name: 'CanonicalParentScheme'
        */
-      advisorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,45 +226,33 @@ export interface CuttingOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'RepositoryAnchorId'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'RevisionLabel'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedMaterialId'
+       *   display name: 'SchemeCode'
        */
-      proposedMaterialId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedQuantity'
+       *   display name: 'SchemeEntryId'
        */
-      proposedQuantity: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RequiresHeightWork'
-       */
-      requiresHeightWork: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ToolType'
-       */
-      toolType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface CuttingOperation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CuttingOperation';
+    rid: 'ri.Isco7115SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CuttingOperation = {
+export const Isco7115SchemeEntry = {
   type: 'object',
-  apiName: 'CuttingOperation',
+  apiName: 'Isco7115SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CuttingOperation',
+    rid: 'ri.Isco7115SchemeEntry',
   },
-} satisfies CuttingOperation & { internalDoNotUseMetadata: { rid: string } } as CuttingOperation;
+} satisfies Isco7115SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco7115SchemeEntry;
